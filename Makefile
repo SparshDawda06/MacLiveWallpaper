@@ -25,8 +25,10 @@ saver:
 	@echo "$(SAVER_NAME).saver built successfully."
 
 check:
+	@command -v node >/dev/null || { echo "make check needs Node.js"; exit 1; }
 	swiftc -target arm64-apple-macos14.2 -o /tmp/audio_bins_check Checks/audio_bins_check.swift Sources/Core/AudioBins.swift
 	/tmp/audio_bins_check
+	node Checks/visualizer_check.js
 
 clean:
 	rm -rf build/*
